@@ -1,0 +1,11 @@
+node_modules
+.pnpm-store
+dist
+build
+coverage
+.DS_Store
+*.log
+apps/**/.next
+apps/**/dist
+infra/**/data
+

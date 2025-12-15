@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop, dev, '*' ]
+  pull_request:
+    branches: [ '**' ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Enable Corepack / pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.12.3 --activate
+          pnpm -v
+
+      - name: Install (workspace)
+        run: pnpm -w install
+
+      - name: Lint backend
+        run: pnpm -C apps/backend lint
+
+      - name: Lint frontend
+        run: pnpm -C apps/frontend lint
+
+      - name: Test backend (Jest)
+        run: pnpm -C apps/backend test
+
+      - name: Test frontend (Vitest)
+        run: pnpm -C apps/frontend test
+
+      - name: Build workspace
+        run: pnpm -w build
+

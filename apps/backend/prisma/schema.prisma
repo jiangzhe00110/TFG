@@ -1,0 +1,228 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl", "debian-openssl-1.1.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum Role {
+  STUDENT
+  SUPERVISOR
+  ADMIN
+}
+
+enum TopicStatus {
+  OPEN
+  CLOSED
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ThesisStage {
+  PROPOSAL
+  MIDTERM
+  REVIEW
+  DEFENSE
+  ARCHIVED
+}
+
+// Models
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  role         Role
+  createdAt    DateTime @default(now())
+  passwordHash String?
+
+  // Relations
+  topics                 Topic[]            @relation("UserTopics")
+  applications           Application[]      @relation("StudentApplications")
+  supervisorApplications Application[]      @relation("SupervisorApplications")
+  thesesStudent          Thesis[]           @relation("StudentTheses")
+  thesesAdvisor          Thesis[]           @relation("AdvisorTheses")
+  annotations            Annotation[]
+  notifications          Notification[]
+  auditLogs              AuditLog[]         @relation("ActorAuditLogs")
+  studentProfile         StudentProfile?
+  supervisorProfile      SupervisorProfile?
+  adminProfile           AdminProfile?
+  chatThreadsStudent     ChatThread[]       @relation("ChatThreadStudent")
+  chatThreadsSupervisor  ChatThread[]       @relation("ChatThreadSupervisor")
+  chatMessages           ChatMessage[]
+}
+
+model Topic {
+  id          String      @id @default(cuid())
+  title       String
+  description String
+  tags        String[]
+  status      TopicStatus @default(OPEN)
+  createdAt   DateTime    @default(now())
+
+  // Relations
+  createdById  String
+  createdBy    User          @relation("UserTopics", fields: [createdById], references: [id])
+  applications Application[]
+  theses       Thesis[]
+
+  @@index([status])
+}
+
+model Application {
+  id           String            @id @default(cuid())
+  status       ApplicationStatus @default(PENDING)
+  reason       String?
+  intro        String?
+  researchArea String?
+  createdAt    DateTime          @default(now())
+  decidedAt    DateTime?
+  approvedAt   DateTime?
+
+  topicId      String?
+  topic        Topic? @relation(fields: [topicId], references: [id])
+
+  studentId    String
+  student      User   @relation("StudentApplications", fields: [studentId], references: [id])
+  supervisorId String
+  supervisor   User   @relation("SupervisorApplications", fields: [supervisorId], references: [id])
+
+  @@index([studentId])
+  @@index([supervisorId])
+  @@index([status])
+}
+
+model Thesis {
+  id        String      @id @default(cuid())
+  stage     ThesisStage @default(PROPOSAL)
+  progress  Int         @default(0) @db.SmallInt
+  score     Int?
+  lastSubmissionKey String?
+  lastSubmissionAt DateTime?
+  lastDownloadedAt DateTime?
+  passedAt DateTime?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  // Relations
+  studentId    String
+  student      User         @relation("StudentTheses", fields: [studentId], references: [id])
+  supervisorId String
+  supervisor   User         @relation("AdvisorTheses", fields: [supervisorId], references: [id])
+  topicId      String?
+  topic        Topic?       @relation(fields: [topicId], references: [id])
+  submissions  Submission[]
+}
+
+model Submission {
+  id        String      @id @default(cuid())
+  stage     ThesisStage
+  fileKey   String
+  version   Int
+  notes     String?
+  createdAt DateTime    @default(now())
+
+  thesisId    String
+  thesis      Thesis       @relation(fields: [thesisId], references: [id])
+  annotations Annotation[]
+
+  @@unique([thesisId, version])
+}
+
+model Annotation {
+  id        String   @id @default(cuid())
+  range     Json
+  comment   String
+  createdAt DateTime @default(now())
+
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id])
+  authorId     String
+  author       User       @relation(fields: [authorId], references: [id])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String
+  old       Json?
+  new       Json?
+  createdAt DateTime @default(now())
+
+  actorId String
+  actor   User   @relation("ActorAuditLogs", fields: [actorId], references: [id])
+}
+
+// Additional profiles per role
+model StudentProfile {
+  id      String @id @default(cuid())
+  userId  String @unique
+  user    User   @relation(fields: [userId], references: [id])
+  major   String
+  credits Int
+  photoUrl String?
+}
+
+model SupervisorProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id])
+  courses       String[]
+  researchAreas String[]
+  photoUrl      String?
+}
+
+model AdminProfile {
+  id         String @id @default(cuid())
+  userId     String @unique
+  user       User   @relation(fields: [userId], references: [id])
+  department String
+  photoUrl   String?
+}
+
+model ChatThread {
+  id           String   @id @default(cuid())
+  studentId    String
+  supervisorId String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  student      User @relation("ChatThreadStudent", fields: [studentId], references: [id])
+  supervisor   User @relation("ChatThreadSupervisor", fields: [supervisorId], references: [id])
+  messages     ChatMessage[]
+
+  @@unique([studentId, supervisorId])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  threadId  String
+  senderId  String
+  text      String
+  createdAt DateTime @default(now())
+
+  thread ChatThread @relation(fields: [threadId], references: [id])
+  sender User       @relation(fields: [senderId], references: [id])
+
+  @@index([threadId])
+}

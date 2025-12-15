@@ -1,0 +1,19 @@
+:root {
+  --bg: #ffffff;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Full-bleed pages (e.g., auth) remove content padding so Vanta背景能覆盖到边缘 */
+.full-bleed .ant-layout-content {
+  padding: 0 !important;
+}

@@ -1,0 +1,63 @@
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[33m[Nest] 3216  - [39m2025/11/12 15:20:43 [33m   WARN[39m [38;5;3m[QueueService] [39m[33mRedis no configurado. Cola deshabilitada.[39m
+[33m[Nest] 3216  - [39m2025/11/12 15:20:43 [33m   WARN[39m [38;5;3m[MailerService] [39m[33mSMTP no configurado. Envío de correo deshabilitado.[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +6ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTopicsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mApplicationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mThesesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSubmissionsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAnnotationsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuditModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMetricsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProfilesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mChatGateway subscribed to the "chat:join" message[39m[38;5;3m +24ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mChatGateway subscribed to the "chat:leave" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mChatGateway subscribed to the "chat:message" message[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/refresh, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTopicsController {/api/topics}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/topics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/topics, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/topics/status, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mApplicationsController {/api/applications}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/applications, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/applications/latest, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/applications/pending, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/applications/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/applications/reset-by-student/:studentId, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mThesesController {/api/theses}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/theses, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/theses, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/theses/:id/advance-stage, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSubmissionsController {/api/theses/:id/submissions}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/theses/:id/submissions, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/theses/:id/submissions/upload-url, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/theses/:id/submissions/:fileKey/download-url, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAnnotationsController {/api/submissions/:id/annotations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/submissions/:id/annotations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNotificationsController {/api/notifications}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/:id/read, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/test, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuditController {/api/admin/audit}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/audit, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMetricsController {/api/admin/stats}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mProfilesController {/api/profiles}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/profiles/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/profiles/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/profiles, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/profiles/meta/research-areas/all, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 3216  - [39m2025/11/12 15:20:43 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +8ms[39m
